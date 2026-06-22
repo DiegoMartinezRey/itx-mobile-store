@@ -7,7 +7,7 @@ const ProductItem = ({ id, brand, model, price, imgUrl }) => {
       <div className="flex flex-col gap-1 p-1">
         <span className="text-xs font-semibold text-text-secondary uppercase tracking-wider">{brand}</span>
         <span className="text-lg font-bold text-text-primary">{model}</span>
-        <span className="text-sm font-semibold text-brand">{price || "N/A"}</span>
+        <span className="text-sm font-semibold text-brand">{price ? `${price}€` : "N/A"}</span>
       </div>
     </Link>
   )

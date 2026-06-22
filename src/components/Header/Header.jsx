@@ -9,8 +9,8 @@ const Header = () => {
   const { totalItems } = useCart();
 
   return (
-    <header className="w-full bg-surface border-b border-border">
-      <div className="flex items-center justify-between px-4 py-3 md:px-6">
+    <header className="w-full bg-surface ">
+      <div className="flex items-center justify-between px-4 py-3 md:px-6 border-b border-border">
         <span className="text-xl font-bold tracking-tight text-brand hover:cursor-pointer" onClick={() => navigation('/')}>
           MyShop
         </span>
