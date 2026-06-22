@@ -37,7 +37,7 @@ VITE_API_URL=https://itx-frontend-test.onrender.com
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Starts the development server |
+| `npm run start` | Starts the development server |
 | `npm run build` | Generates the production build |
 | `npm run preview` | Preview the production build |
 | `npm run lint` | Runs ESLint across the project |
