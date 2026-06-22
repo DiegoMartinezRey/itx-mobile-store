@@ -25,10 +25,10 @@ Create a `.env` file in the project root with the following variables:
 |---|---|---|
 | `VITE_API_URL` | Backend API base URL | `https://api.ejemplo.com` |
 
-Example:
+Value:
 
 ```
-VITE_API_URL=https://api.ejemplo.com
+VITE_API_URL=https://itx-frontend-test.onrender.com
 ```
 
 > **Note:** Environment variables must start with `VITE_` to be available in client code via `import.meta.env`.
@@ -80,17 +80,6 @@ src/
 - **Add to cart**: Variant selection with API integration
 - **Breadcrumbs**: Contextual navigation showing the current route
 - **Persistent cart**: Items are saved to localStorage
-
-## Visual Theme
-
-The application uses a dark theme with tech green accents:
-
-- **Main background**: Dark black (`#0a0a0a`)
-- **Cards**: Very dark gray (`#141414`)
-- **Accents**: Tech green (`#00e676`)
-- **Text**: Light gray (`#e0e0e0`)
-
-Colors are defined as CSS variables in `src/index.css` within the Tailwind CSS 4 `@theme` block.
 
 ## Tech Stack
 

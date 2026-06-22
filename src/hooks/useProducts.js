@@ -2,20 +2,36 @@ import { useEffect, useState } from "react";
 import { getCache, setCache } from "../utils/cache";
 import { getProducts } from "../api/products";
 
+function getInitialState() {
+  const cached = getCache('products');
+  return {
+    products: cached || [],
+    loading: !cached,
+    error: null,
+  };
+}
+
 export function useProducts() {
-  const [products, setProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [state, setState] = useState(getInitialState);
 
   useEffect(() => {
-    const cached = getCache('products');
-    if (cached) { setProducts(cached); setLoading(false); return; }
+    if (state.products.length > 0) return;
+
+    let cancelled = false;
 
     getProducts()
-      .then(data => { setCache('products', data); setProducts(data); })
-      .catch(setError)
-      .finally(() => setLoading(false));
-  }, []);
+      .then(data => {
+        if (cancelled) return;
+        setCache('products', data);
+        setState({ products: data, loading: false, error: null });
+      })
+      .catch(err => {
+        if (cancelled) return;
+        setState(prev => ({ ...prev, loading: false, error: err }));
+      });
 
-  return { products, loading, error };
+    return () => { cancelled = true; };
+  }, [state.products.length]);
+
+  return state;
 }

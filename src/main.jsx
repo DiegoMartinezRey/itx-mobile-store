@@ -3,8 +3,8 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import { RouterProvider } from 'react-router-dom'
 import { router } from './router/index.jsx'
-import { CartProvider } from './context/CartContext.jsx'
-import { CurrentProductProvider } from './context/CurrentProductContext.jsx'
+import { CartProvider } from './context/CartProvider.jsx'
+import { CurrentProductProvider } from './context/CurrentProductProvider.jsx'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

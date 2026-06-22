@@ -2,35 +2,39 @@ import { useState, useEffect } from 'react';
 import { getProductById } from '../api/products';
 import { getCache, setCache } from '../utils/cache';
 
+function getInitialState(id) {
+  if (!id) return { product: null, loading: false, error: null };
+
+  const cacheKey = `product:${id}`;
+  const cached = getCache(cacheKey);
+  return {
+    product: cached || null,
+    loading: !cached,
+    error: null,
+  };
+}
+
 export function useProductDetails(id) {
-  const [product, setProduct] = useState(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
+  const [state, setState] = useState(() => getInitialState(id));
 
   useEffect(() => {
-    if (!id) return;
+    if (!id || state.product) return;
 
-    setLoading(true);
-    setError(null);
-
-    const cacheKey = `product:${id}`;
-    const cached = getCache(cacheKey);
-
-    if (cached) {
-      setProduct(cached);
-      setLoading(false);
-      return;
-    }
+    let cancelled = false;
 
     getProductById(id)
       .then(data => {
-        setCache(cacheKey, data);
-        setProduct(data);
+        if (cancelled) return;
+        setCache(`product:${id}`, data);
+        setState({ product: data, loading: false, error: null });
       })
-      .catch(err => setError(err))
-      .finally(() => setLoading(false));
+      .catch(err => {
+        if (cancelled) return;
+        setState(prev => ({ ...prev, loading: false, error: err }));
+      });
 
-  }, [id]);
+    return () => { cancelled = true; };
+  }, [id, state.product]);
 
-  return { product, loading, error };
+  return state;
 }

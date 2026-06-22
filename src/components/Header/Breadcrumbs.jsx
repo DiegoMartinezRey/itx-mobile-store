@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { useCurrentProduct } from "../../context/CurrentProductContext";
+import { useCurrentProduct } from "../../hooks/useCurrentProduct";
 
 const Breadcrumbs = () => {
   const { pathname } = useLocation();
