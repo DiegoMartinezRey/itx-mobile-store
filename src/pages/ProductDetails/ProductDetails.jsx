@@ -3,9 +3,9 @@ import { Link, useParams } from "react-router-dom";
 import { useProductDetails } from "../../hooks/useProductDetails";
 import { useCart } from "../../hooks/useCart";
 import { useCurrentProduct } from "../../context/CurrentProductContext";
-import SelectOption from "../../components/ProductItem/SelectOption";
-import InfoProduct from "../../components/ProductItem/InfoProduct";
-import DescriptionProduct from "../../components/ProductItem/DescriptionProduct";
+import SelectOption from "../../components/ProductDetail/SelectOption";
+import InfoProduct from "../../components/ProductDetail/InfoProduct";
+import DescriptionProduct from "../../components/ProductDetail/DescriptionProduct";
 
 const ProductDetails = () => {
   const { id } = useParams();
