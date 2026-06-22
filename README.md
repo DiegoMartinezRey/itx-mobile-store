@@ -1,16 +1,101 @@
-# React + Vite
+# ITX Mobile Store
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web application for a mobile products store, built with React and Vite. Allows browsing the product catalog, viewing details, and adding items to the cart.
 
-Currently, two official plugins are available:
+## Prerequisites
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- Node.js >= 18
+- npm or yarn
 
-## React Compiler
+## Installation
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+# Clone the repository
+git clone <repository-url>
 
-## Expanding the ESLint configuration
+# Install dependencies
+npm install
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Environment Variables
+
+Create a `.env` file in the project root with the following variables:
+
+| Variable | Description | Default Value |
+|---|---|---|
+| `VITE_API_URL` | Backend API base URL | `https://api.ejemplo.com` |
+
+Example:
+
+```
+VITE_API_URL=https://api.ejemplo.com
+```
+
+> **Note:** Environment variables must start with `VITE_` to be available in client code via `import.meta.env`.
+
+## Available Scripts
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts the development server |
+| `npm run build` | Generates the production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Runs ESLint across the project |
+| `npm run test` | Runs tests with Vitest |
+
+## Project Structure
+
+```
+src/
+├── api/                # API communication functions
+│   ├── client.js       # Base HTTP client (fetch wrapper)
+│   └── products.js     # Product and cart endpoints
+├── components/
+│   ├── Header/         # Header with logo, cart, and breadcrumbs
+│   ├── ProductDetail/  # Product detail page components
+│   ├── ProductItem/    # Product card for the listing
+│   └── ui/             # Shared UI components (Input)
+├── context/            # React Context for global state
+│   ├── CartContext.jsx          # Shopping cart state
+│   └── CurrentProductContext.jsx # Current product (for breadcrumbs)
+├── hooks/              # Custom hooks
+│   ├── useCart.js          # Hook to access the cart
+│   ├── useProductDetails.js # Hook to fetch product details
+│   └── useProducts.js      # Hook to fetch product list
+├── pages/              # Application pages/routes
+│   ├── ProductDetails/  # Product detail page
+│   └── ProductList/     # Product listing page
+├── router/             # Route configuration (React Router)
+├── utils/              # Utilities (in-memory cache)
+├── App.jsx             # Main layout
+├── index.css           # Theme and global styles (Tailwind)
+└── main.jsx            # Entry point
+```
+
+## Features
+
+- **Product listing**: Responsive grid view with product cards
+- **Real-time search**: Filter by brand and model as you type
+- **Product details**: Full information with storage and color options
+- **Add to cart**: Variant selection with API integration
+- **Breadcrumbs**: Contextual navigation showing the current route
+- **Persistent cart**: Items are saved to localStorage
+
+## Visual Theme
+
+The application uses a dark theme with tech green accents:
+
+- **Main background**: Dark black (`#0a0a0a`)
+- **Cards**: Very dark gray (`#141414`)
+- **Accents**: Tech green (`#00e676`)
+- **Text**: Light gray (`#e0e0e0`)
+
+Colors are defined as CSS variables in `src/index.css` within the Tailwind CSS 4 `@theme` block.
+
+## Tech Stack
+
+- React 19
+- Vite 8
+- Tailwind CSS 4
+- React Router 7
+- React Icons
