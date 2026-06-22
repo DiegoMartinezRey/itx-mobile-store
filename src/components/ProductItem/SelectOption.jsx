@@ -1,4 +1,4 @@
-const SelectOption = ({ label, option, product }) => {
+const SelectOption = ({ label, option, product, value, onChange }) => {
 
   if (!product || !product.options || !product.options[option]) {
     return null;
@@ -10,10 +10,14 @@ const SelectOption = ({ label, option, product }) => {
         {label}
       </label>
       {product.options[option].length > 0 && (
-        <select className="w-full rounded-md border px-3 py-2">
-          {product.options[option].map((option) => (
-            <option key={option.code} value={option.code}>
-              {option.name}
+        <select
+          className="w-full rounded-md border px-3 py-2"
+          value={value}
+          onChange={onChange}
+        >
+          {product.options[option].map((opt) => (
+            <option key={opt.code} value={opt.code}>
+              {opt.name}
             </option>
           ))}
         </select>

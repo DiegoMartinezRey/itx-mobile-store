@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useProductDetails } from "../../hooks/useProductDetails";
+import { useCart } from "../../hooks/useCart";
 import SelectOption from "../../components/ProductItem/SelectOption";
 import InfoProduct from "../../components/ProductItem/InfoProduct";
 import DescriptionProduct from "../../components/ProductItem/DescriptionProduct";
@@ -7,6 +9,23 @@ import DescriptionProduct from "../../components/ProductItem/DescriptionProduct"
 const ProductDetails = () => {
   const { id } = useParams();
   const { product, loading, error } = useProductDetails(id);
+  const { addToCart, adding } = useCart();
+
+  const [selectedStorage, setSelectedStorage] = useState("");
+  const [selectedColor, setSelectedColor] = useState("");
+  const [addError, setAddError] = useState(null);
+
+  const effectiveStorage = selectedStorage || product?.options?.storages?.[0]?.code || "";
+  const effectiveColor = selectedColor || product?.options?.colors?.[0]?.code || "";
+
+  const handleAddToCart = async () => {
+    if (!effectiveStorage || !effectiveColor) return;
+    setAddError(null);
+    const result = await addToCart(product.id, effectiveColor, effectiveStorage);
+    if (!result.success) {
+      setAddError(result.error);
+    }
+  };
 
   if (loading) return <p>Loading...</p>
 
@@ -38,14 +57,33 @@ const ProductDetails = () => {
           <InfoProduct product={product} />
           <DescriptionProduct product={product} />
           <div className="flex flex-col gap-2">
-            <SelectOption label="Storage" option="storages" product={product} />
-            <SelectOption label="Color" option="colors" product={product} />
+            <SelectOption
+              label="Storage"
+              option="storages"
+              product={product}
+              value={effectiveStorage}
+              onChange={(e) => setSelectedStorage(e.target.value)}
+            />
+            <SelectOption
+              label="Color"
+              option="colors"
+              product={product}
+              value={effectiveColor}
+              onChange={(e) => setSelectedColor(e.target.value)}
+            />
           </div>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <button className="rounded-md bg-black px-6 py-3 text-white hover:opacity-90">
-              Add to Cart
+            <button
+              onClick={handleAddToCart}
+              disabled={adding}
+              className="rounded-md bg-black px-6 py-3 text-white hover:opacity-90 disabled:opacity-50 disabled:cursor-not-allowed"
+            >
+              {adding ? "Adding..." : "Add to Cart"}
             </button>
           </div>
+          {addError && (
+            <p className="text-sm text-red-500">{addError}</p>
+          )}
         </div>
       </div>
     </div>

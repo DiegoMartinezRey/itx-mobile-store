@@ -1,8 +1,11 @@
 import { FaShoppingCart } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../../hooks/useCart";
+import ShoppingCart from "./ShoppingCart";
 
 const Header = () => {
   const navigation = useNavigate();
+  const { totalItems } = useCart();
 
   return (
     <header className="w-full p-2 bg-white">
@@ -10,7 +13,7 @@ const Header = () => {
         <span className="text-xl font-bold tracking-tight hover:cursor-pointer" onClick={() => navigation('/')}>
           MyShop
         </span>
-        <FaShoppingCart />
+        <ShoppingCart totalItems={totalItems} />
       </div>
       <div className="">
         Breadcrumbs
