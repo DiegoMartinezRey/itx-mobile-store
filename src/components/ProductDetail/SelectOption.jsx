@@ -6,12 +6,12 @@ const SelectOption = ({ label, option, product, value, onChange }) => {
 
   return (
     <div className="flex flex-col gap-1">
-      <label className="block font-medium">
+      <label className="block font-medium text-text-secondary">
         {label}
       </label>
       {product.options[option].length > 0 && (
         <select
-          className="w-full rounded-md border px-3 py-2"
+          className="w-full rounded-lg border border-border bg-surface-input px-3 py-2 text-text-primary focus:border-brand focus:outline-none transition-colors"
           value={value}
           onChange={onChange}
         >

@@ -13,17 +13,19 @@ const ProductList = () => {
       product.model.toLowerCase().includes(search.toLowerCase())
   );
 
-  if (loading) return <p>loading...</p>;
-  if (error) return <p>Error: {error.message}</p>;
+  if (loading) return <p className="text-text-secondary text-center py-12">loading...</p>;
+  if (error) return <p className="text-status-error text-center py-12">Error: {error.message}</p>;
 
   return (
-    <div className="text-2xl font-bold p-4 flex flex-col gap-4">
-      <div className="flex justify-between items-center">
-        <h2>Products</h2>
+    <div className="p-4 md:p-6 flex flex-col gap-6">
+      <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <h2 className="text-2xl font-bold text-text-primary">Products</h2>
         <Input search={search} handleChange={(e) => setSearch(e.target.value)} />
       </div>
-      {filteredProducts.length === 0 && <p className="">No products were found.</p>}
-      <div className="grid gap-6 grid-cols-[repeat(auto-fill,minmax(250px,1fr))]">
+      {filteredProducts.length === 0 && (
+        <p className="text-text-secondary text-center py-8">No products were found.</p>
+      )}
+      <div className="grid gap-6 grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {filteredProducts.map((product) => (
           <ProductItem key={product.id} id={product.id} brand={product.brand} model={product.model} price={product.price} imgUrl={product.imgUrl} />
         ))}
