@@ -9,7 +9,7 @@ const ProductList = () => {
   if (error) return <p>Error: {error.message}</p>;
 
   return (
-    <div className="text-2xl font-bold">
+    <div className="text-2xl font-bold p-4">
       <div className="grid gap-6 grid-cols-[repeat(auto-fit,minmax(250px,1fr))]">
         {products.map((product) => (
           <ProductItem key={product.id} id={product.id} brand={product.brand} model={product.model} price={product.price} imgUrl={product.imgUrl} />

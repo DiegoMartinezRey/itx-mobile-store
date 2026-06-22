@@ -2,6 +2,7 @@ import { FaShoppingCart } from "react-icons/fa";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../../hooks/useCart";
 import ShoppingCart from "./ShoppingCart";
+import Breadcrumbs from "./Breadcrumbs";
 
 const Header = () => {
   const navigation = useNavigate();
@@ -15,9 +16,7 @@ const Header = () => {
         </span>
         <ShoppingCart totalItems={totalItems} />
       </div>
-      <div className="">
-        Breadcrumbs
-      </div>
+      <Breadcrumbs />
     </header>
   )
 }

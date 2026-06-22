@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useProductDetails } from "../../hooks/useProductDetails";
 import { useCart } from "../../hooks/useCart";
+import { useCurrentProduct } from "../../context/CurrentProductContext";
 import SelectOption from "../../components/ProductItem/SelectOption";
 import InfoProduct from "../../components/ProductItem/InfoProduct";
 import DescriptionProduct from "../../components/ProductItem/DescriptionProduct";
@@ -10,10 +11,16 @@ const ProductDetails = () => {
   const { id } = useParams();
   const { product, loading, error } = useProductDetails(id);
   const { addToCart, adding } = useCart();
+  const { set: setCurrentProduct } = useCurrentProduct();
 
   const [selectedStorage, setSelectedStorage] = useState("");
   const [selectedColor, setSelectedColor] = useState("");
   const [addError, setAddError] = useState(null);
+
+  useEffect(() => {
+    setCurrentProduct(product);
+    return () => setCurrentProduct(null);
+  }, [product, setCurrentProduct]);
 
   const effectiveStorage = selectedStorage || product?.options?.storages?.[0]?.code || "";
   const effectiveColor = selectedColor || product?.options?.colors?.[0]?.code || "";
@@ -44,7 +51,7 @@ const ProductDetails = () => {
   );
 
   return (
-    <div>
+    <div className="w-[90%] md:w-[80%] align-center mx-auto my-8">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
         <div>
           <img
